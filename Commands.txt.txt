@@ -1,0 +1,29 @@
+# Create new user
+sudo adduser clouduser
+sudo usermod -aG sudo clouduser
+
+# Setup SSH key for new user
+su - clouduser
+mkdir ~/.ssh
+nano ~/.ssh/authorized_keys
+
+# Change SSH port
+sudo nano /etc/ssh/sshd_config
+Port 2222
+
+# Restart SSH
+sudo systemctl restart ssh
+
+# Setup UFW Firewall
+sudo ufw allow 2222/tcp
+sudo ufw allow 80
+sudo ufw allow 443
+sudo ufw enable
+
+# Install Fail2Ban
+sudo apt install fail2ban -y
+sudo systemctl enable fail2ban
+sudo systemctl start fail2ban
+
+# Check Fail2Ban status
+sudo systemctl status fail2ban
